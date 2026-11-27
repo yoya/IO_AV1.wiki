@@ -1,1 +1,50 @@
-Welcome to the IO_AV1 wiki!
+# 紹介
+
+IO_AV1 は、AV1 のビットストリームを解釈してダンプする PHP ライブラリです。
+IVF コンテナと、OBU (Open Bitstream Unit) を並べただけのデータ (Low Overhead Bitstream Format) を読めます。
+ビット単位の読み込みに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
+
+ライセンスは MIT です。
+
+# 概要
+
+## インストール
+
+composer でも、PHP の include_path に置いても動きます。PHP 5.4 以降と IO_Bit (2.4.3 以降か 4.x) が必要です。
+
+```
+% composer require yoya/io_av1
+```
+
+```
+% git clone https://github.com/yoya/IO_Bit.git
+% git clone https://github.com/yoya/IO_AV1.git
+% cp -r IO_Bit/IO IO_AV1/IO <PHP_INCLUDE_DIR>/.
+```
+
+## できること
+
+- IVF のヘッダ (コーデック、幅・高さ、フレームレート、フレーム数) と各フレームを読む
+- OBU の列を読む: OBU ヘッダ・拡張ヘッダ、大きさ
+- sequence header を解釈する: プロファイル、レベル、操作点、timing_info、decoder_model_info、operating_parameters_info、画像の大きさ、符号化ツールのフラグ、color_config
+- temporal delimiter を解釈する
+- 仕様書の記法 (`f(n)`, `uvlc()`, `le(n)`, `leb128()`) での読み込み (`IO_AV1_Bit`)
+- 構造のダンプ (`sample/av1dump.php`)
+
+frame header、tile group、metadata などの OBU は中身を解釈しません。書き出し (build) の機能もありません。
+
+# ページ一覧
+
+| ページ | 内容 |
+|---|---|
+| [設計](https://github.com/yoya/IO_AV1/wiki/Design) | クラスの構成、IVF と OBU のデータの持ち方、parse の流れ、既知の制限 |
+| [利用方](https://github.com/yoya/IO_AV1/wiki/Usage) | 画像の大きさ・OBU の一覧・フレームの取り出し・IO_AV1_Bit のコード例、av1dump.php |
+| [機能](https://github.com/yoya/IO_AV1/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
+
+# テスト
+
+```
+% php tests/run.php
+```
+
+失敗すると終了コード 1 を返します。IO_Bit は vendor/ (composer install) か include_path から読みます。composer install していなければ `php -d include_path=.:../IO_Bit tests/run.php` で動かします。
