@@ -42,6 +42,17 @@ frame header、tile group、metadata などの OBU は中身を解釈しませ�
 | [機能](https://github.com/yoya/IO_AV1/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
 | [AV1 形式](https://github.com/yoya/IO_AV1/wiki/Format) | AV1 の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki) | AVIF の画像データは AV1 (av1C と OBU) |
+| [IO_Matroska](https://github.com/yoya/IO_Matroska/wiki) | WebM・Matroska に AV1 の映像が入る |
+| [IO_ISOBMFF](https://github.com/yoya/IO_ISOBMFF/wiki) | MP4 (ISOBMFF) に AV1 の映像が入る |
+
+ほかの動画の形式: [IO_FLV](https://github.com/yoya/IO_FLV/wiki), [IO_F4V](https://github.com/yoya/IO_F4V/wiki), [IO_HEVC](https://github.com/yoya/IO_HEVC/wiki), [IO_VP6](https://github.com/yoya/IO_VP6/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
