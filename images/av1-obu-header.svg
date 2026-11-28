@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" font-family="sans-serif" font-size="12">
+  <rect width="760" height="350" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">OBU ヘッダと大きさ</text>
+  <text x="20" y="48" fill="#666" font-size="11">左が最上位ビット。上の数字はビット位置</text>
+  <g fill="#666" font-size="10" text-anchor="middle">
+    <text x="120" y="70">0</text><text x="150" y="70">1</text><text x="270" y="70">5</text><text x="300" y="70">6</text><text x="330" y="70">7</text><text x="360" y="70">8</text>
+  </g>
+  <g stroke="#333">
+    <rect x="120" y="76" width="30" height="34" fill="#ffe2e2"/>
+    <rect x="150" y="76" width="120" height="34" fill="#cfe3ff"/>
+    <rect x="270" y="76" width="30" height="34" fill="#fff6cc"/>
+    <rect x="300" y="76" width="30" height="34" fill="#d6f0d0"/>
+    <rect x="330" y="76" width="30" height="34" fill="#e8e8e8"/>
+    <rect x="360" y="76" width="120" height="34" fill="#fff6cc" stroke-dasharray="4 3"/>
+    <rect x="480" y="76" width="150" height="34" fill="#d6f0d0" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="135" y="98">F</text>
+    <text x="210" y="98">obu_type (4)</text>
+    <text x="285" y="98">X</text>
+    <text x="315" y="98">S</text>
+    <text x="345" y="98">R</text>
+    <text x="420" y="92">拡張ヘッダ</text><text x="420" y="105" font-size="10">X = 1 のとき 1 バイト</text>
+    <text x="555" y="92">obu_size (leb128)</text><text x="555" y="105" font-size="10">S = 1 のとき 1〜8 バイト</text>
+  </g>
+  <text x="20" y="132" fill="#333" font-size="11">F = obu_forbidden_bit (0)、X = obu_extension_flag、S = obu_has_size_field、R = obu_reserved_1bit</text>
+  <text x="20" y="150" fill="#333" font-size="11">拡張ヘッダ: temporal_id (3)、spatial_id (2)、予約 (3)</text>
+  <g font-family="monospace" fill="#222">
+    <text x="20" y="186">12 00</text><text x="135" y="186" text-anchor="middle">0</text><text x="210" y="186" text-anchor="middle">0010</text><text x="285" y="186" text-anchor="middle">0</text><text x="315" y="186" text-anchor="middle">1</text><text x="345" y="186" text-anchor="middle">0</text><text x="555" y="186" text-anchor="middle">00 = 0</text>
+    <text x="20" y="208">0a 0a</text><text x="135" y="208" text-anchor="middle">0</text><text x="210" y="208" text-anchor="middle">0001</text><text x="285" y="208" text-anchor="middle">0</text><text x="315" y="208" text-anchor="middle">1</text><text x="345" y="208" text-anchor="middle">0</text><text x="555" y="208" text-anchor="middle">0a = 10</text>
+    <text x="20" y="230">32 f4 05</text><text x="135" y="230" text-anchor="middle">0</text><text x="210" y="230" text-anchor="middle">0110</text><text x="285" y="230" text-anchor="middle">0</text><text x="315" y="230" text-anchor="middle">1</text><text x="345" y="230" text-anchor="middle">0</text><text x="555" y="230" text-anchor="middle">f4 05 = 756</text>
+  </g>
+  <g fill="#333">
+    <text x="650" y="186">2 TD</text>
+    <text x="650" y="208">1 シーケンス</text>
+    <text x="650" y="230">6 フレーム</text>
+  </g>
+  <text x="20" y="266" fill="#333" font-weight="bold">leb128: 7 ビットずつ下位から。最上位ビットが 1 なら次のバイトに続く</text>
+  <g font-family="monospace" fill="#222">
+    <text x="20" y="290">f4 = 1 1110100 → 続く、下位 7 ビット 0x74 = 116</text>
+    <text x="20" y="310">05 = 0 0000101 → 終わり、5 × 128 = 640</text>
+    <text x="20" y="330">合計 116 + 640 = 756</text>
+  </g>
+</svg>
