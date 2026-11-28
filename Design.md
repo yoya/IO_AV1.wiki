@@ -80,6 +80,7 @@
 - frame header、tile group、metadata などの OBU は解釈しない。
 - temporal delimiter 以外で `obu_size` が 0 の OBU (大きさ 0 の padding など) があると、そこで例外になる。
 - 操作点は 0 固定で、拡張ヘッダの temporal_id / spatial_id による選別はしない。
+- Annex B (Length delimited) 形式 (`aomenc --annexb=1` など) には対応していない。見分けもしないので、渡すと先頭の長さを OBU ヘッダとして読み、エラーにならずに誤った値を出す。
 - `OperatingPointIdc` などは OBU の列ごとに 1 つなので、sequence header が複数あると最後のものの値になる。
 - reduced_still_picture_header の sequence header のダンプは、条件から決まる値が改行されずに 1 行に並ぶ。
 - av1dump.php の `-t` `-v` `-d` は効果が無い。
