@@ -29,16 +29,20 @@ composer でも、PHP の include_path に置いても動きます。PHP 5.4 以
 - sequence header を解釈する: プロファイル、レベル、操作点、timing_info、decoder_model_info、operating_parameters_info、画像の大きさ、符号化ツールのフラグ、color_config
 - temporal delimiter を解釈する
 - 仕様書の記法 (`f(n)`, `uvlc()`, `le(n)`, `leb128()`) での読み込み (`IO_AV1_Bit`)
-- 構造のダンプ (`sample/av1dump.php`)
+- 解釈した結果から IVF・OBU の列を書き出す (`build()`)。OBU ヘッダ・IVF ヘッダは値から書き、`obu_size` と `frameSize` は計算し直す
+- 構造のダンプ (`sample/av1dump.php`、`-h` で 16 進ダンプ付き)、書き出し直し (`sample/av1rebuild.php`)
 
-frame header、tile group、metadata などの OBU は中身を解釈しません。書き出し (build) の機能もありません。
+## できないこと
+
+- frame header、tile group、metadata などの OBU は中身を解釈しません。
+- `build()` は sequence header などの中身を書き直しません。解釈した値を変えても出力には反映されません。
 
 # ページ一覧
 
 | ページ | 内容 |
 |---|---|
-| [設計](https://github.com/yoya/IO_AV1/wiki/Design) | クラスの構成、IVF と OBU のデータの持ち方、parse の流れ、既知の制限 |
-| [利用方](https://github.com/yoya/IO_AV1/wiki/Usage) | 画像の大きさ・OBU の一覧・フレームの取り出し・IO_AV1_Bit のコード例、av1dump.php |
+| [設計](https://github.com/yoya/IO_AV1/wiki/Design) | クラスの構成、IVF と OBU のデータの持ち方、parse と build の流れ、既知の制限 |
+| [利用方](https://github.com/yoya/IO_AV1/wiki/Usage) | 画像の大きさ・OBU の一覧・フレームの取り出し・書き換えて書き出す・IO_AV1_Bit のコード例、av1dump.php、av1rebuild.php |
 | [機能](https://github.com/yoya/IO_AV1/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
 | [AV1 形式](https://github.com/yoya/IO_AV1/wiki/Format) | AV1 の構造の解説 (入門から実務まで、図付き) |
 

@@ -34,7 +34,7 @@
 | `frames` | フレームの配列 |
 | `_ivfData` | `parse()` に渡したデータ |
 
-`frames` の各要素は、`frameSize` (中身の大きさ)、`timestamp`、`payload` (中身のバイト列)、`obu` (中身を読んだ `IO_AV1_OBU`) を持つ配列です。
+`frames` の各要素は、`frameSize` (中身の大きさ)、`timestamp`、`payload` (中身のバイト列)、`obu` (中身を読んだ `IO_AV1_OBU`)、`_offset` (元のデータでのフレームヘッダの位置) を持つ配列です。
 
 ### IO_AV1_OBU
 
@@ -45,6 +45,7 @@
 | `obu_header` | `obu_forbidden_bit` `obu_type` `obu_extension_flag` `obu_has_size_field` `obu_reserved_1bit`。拡張ヘッダがあれば `obu_extention_header` (`temporal_id` `spatial_id` `reserved_3bits`) |
 | `obu_size` | 中身の大きさ。`obu_has_size_field` が 0 なら、データの残りから求める |
 | `_offset` | 中身の先頭の位置 (OBU ヘッダと大きさの後) |
+| `_leb128Bytes` | `obu_size` の leb128 のバイト数 (`obu_has_size_field` が 1 のときだけ) |
 | `sequence_header_obu` | sequence header のときだけ |
 
 `sequence_header_obu` は、仕様書 (5.5) のシンタックス要素名をキーにした配列です。
@@ -60,6 +61,14 @@
 2. IVF なら、ヘッダ (32 バイト) のあと、データの終わりまでフレーム (大きさ 4 バイト、タイムスタンプ 8 バイト、中身) を読む。ヘッダのフレーム数は使わない (書き出し側がシークできないと、0 や 0xFFFFFFFF が入るため)。
 3. OBU の列は、OBU ヘッダと大きさを読み、sequence header と temporal delimiter は中身を解釈する。そのあと、中身の先頭から `obu_size` 進んだ位置に移る。中身を解釈しない OBU も、この位置で次に進む。
 
+## build の流れ
+
+1. `IO_AV1::build()` は、`IVF` があれば `IO_AV1_IVF::build()`、`OBU` があれば `IO_AV1_OBU::build()` を呼ぶ。
+2. OBU の列: OBU ごとに、`obu_header` (と `obu_extention_header`) の値からヘッダを書き、`obu_has_size_field` が 1 なら中身の長さを leb128 で書き (元の `_leb128Bytes` が最短より長ければそのバイト数で)、中身を元のバイト列のまま書く。
+3. IVF: ヘッダ (32 バイト) を各プロパティから書き (frameNum の後ろの 4 バイトは入力のまま)、フレームごとに `obu` の `build()` の結果を中身にして、その長さを `frameSize` に、`timestamp` はそのまま書く。
+
+手を加えずに parse したものは、入力と同じバイト列になります。
+
 # 実装詳細
 
 - `IO_AV1_Bit` の読み込み: `get_f(n)` は n ビット (MSB から)、`get_uvlc()` は先頭の 0 の数を数えて読む可変長 (32 個以上なら 2^32 - 1)、`get_le(n)` は n バイトのリトルエンディアン、`get_leb128()` は最大 8 バイトの LEB128。`get_position()` はバイト境界でないと例外を投げる。
@@ -67,13 +76,14 @@
 - `seq_profile` が 3 以上だと、color_config で例外になります。
 - `getFrameNum()` は実際に読んだフレーム数を返します。ヘッダの `frameNum` と違うと、`dump()` が標準エラーに警告を出します。
 - `isIVF()` は、`DKIF` でバージョンが 0 でないと、標準エラーにメッセージを出して偽を返します。その場合、データは OBU の列として読まれます。
-- ダンプで `(...)` に囲まれた値は、ビットストリームから読まずに条件から決まる値です。`-h` (`hexdump` オプション) を付けると、OBU ごとに中身を 16 進ダンプで表示します。
+- ダンプで `(...)` に囲まれた値は、ビットストリームから読まずに条件から決まる値です。`-h` (`hexdump` オプション) を付けると、OBU ごとに中身を 16 進ダンプで表示します。IVF では、ヘッダ (32 バイト) と各フレームのヘッダ (12 バイト) も入力の先頭からの位置で表示します。OBU の中身のアドレスは、IVF ではフレームの中身の先頭からの位置です。
 
 ## エラー
 
 - temporal delimiter 以外で `obu_size` が 0 の OBU があると `Exception` を投げます。
 - データが足りないときは `IO_Bit_Exception` が出ます。
 - `av1dump.php` は、`parse()` の例外をメッセージとスタックトレース付きで標準出力に出し、終了コード 1 で終わります。
+- `build()` は、値がビット幅に収まらないとき、`codec` / `signature` が 4 バイトでないとき、中身が切れた OBU があるときに `Exception` を投げます。`av1rebuild.php` は例外のメッセージを標準エラーに出し、終了コード 1 で終わります。
 
 # 既知の制限
 
@@ -85,4 +95,5 @@
 - reduced_still_picture_header の sequence header のダンプは、条件から決まる値が改行されずに 1 行に並ぶ。
 - av1dump.php の `-t` `-v` `-d` は効果が無い。
 - PHP 8.2 以降では動的プロパティの Deprecated メッセージが出る。`php -d error_reporting='E_ALL & ~E_DEPRECATED' ...` で消せる。
-- 書き出し (build) の機能は無い。
+- `build()` は `sequence_header_obu` などの解釈した値を書き直さない。変えても出力には反映されない。
+- 最後の OBU の `obu_size` がデータの残りより大きい (途中で切れた) 入力は parse できるが、`build()` は例外にする。
