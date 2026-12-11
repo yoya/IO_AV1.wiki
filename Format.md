@@ -311,6 +311,14 @@ AV1 のデータを読むプログラムでは、次の点に気を付けます�
 | `xxd in.ivf` | バイト列をそのまま見る |
 | `php sample/av1dump.php -f in.ivf` | IO_AV1 で構造を出す (`-h` で OBU ごとの 16 進ダンプ) |
 
+## 16 ビットの幅フィールドで 65536 を表す
+
+`still.obu` のシーケンスヘッダでは `frame_width_bits_minus_1` と `frame_height_bits_minus_1` がともに 15。後続の寸法には各 16 ビットを使う。幅の格納値は `FFFF`、高さは `0000` で、1 を足すと最大フレーム寸法は 65536 × 1 になる。最初の「−1」はフィールド幅、次の「−1」は画素数に掛かる。
+
+この例の `reduced_still_picture_header` は 1。通常の動画シーケンスと同じ順序で timing 情報を読もうとすると、それ以降のビット位置がずれる。条件で省略された構文要素を飛ばした先で、この寸法フィールドを読む。
+
+[テストデータ生成コード](https://github.com/yoya/IO_AV1/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_AV1/blob/master/tests/run.php)
+
 ## 仕様
 
 - [AV1 Bitstream & Decoding Process Specification](https://aomediacodec.github.io/av1-spec/av1-spec.pdf) (AOMedia。1.0.0 Errata 1)
