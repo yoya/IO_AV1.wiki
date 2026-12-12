@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="sans-serif" font-size="12">
+  <rect width="780" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">テンポラルユニットの中の OBU の並び (仕様書 7.5)</text>
+  <g stroke="#333">
+    <rect x="20" y="56" width="70" height="44" fill="#cfe3ff"/>
+    <rect x="96" y="56" width="110" height="44" fill="#cfe3ff" stroke-dasharray="4 3"/>
+    <rect x="212" y="56" width="90" height="44" fill="#d6f0d0" stroke-dasharray="4 3"/>
+    <rect x="308" y="56" width="100" height="44" fill="#ffe2b8"/>
+    <rect x="414" y="56" width="120" height="44" fill="#ffe2b8" stroke-dasharray="4 3"/>
+    <rect x="540" y="56" width="100" height="44" fill="#ffe2b8" stroke-dasharray="4 3"/>
+    <rect x="646" y="56" width="114" height="44" fill="#ffe2b8" stroke-dasharray="4 3"/>
+  </g>
+  <g text-anchor="middle" fill="#222" font-size="11">
+    <text x="55" y="76">TD</text><text x="55" y="91" font-size="10">必ず先頭</text>
+    <text x="151" y="76">シーケンスヘッダ</text><text x="151" y="91" font-size="10">0 個以上</text>
+    <text x="257" y="76">メタデータ</text><text x="257" y="91" font-size="10">0 個以上</text>
+    <text x="358" y="76">フレームヘッダ</text><text x="358" y="91" font-size="10">1 個以上</text>
+    <text x="474" y="76">タイルグループ</text><text x="474" y="91" font-size="10">0 個以上</text>
+    <text x="590" y="76">フレームヘッダ</text><text x="590" y="91" font-size="10">2 枚目以降</text>
+    <text x="703" y="76">タイルグループ</text><text x="703" y="91" font-size="10">…</text>
+  </g>
+  <path d="M308,112 L534,112" stroke="#888" fill="none"/>
+  <text x="421" y="128" fill="#333" font-size="11" text-anchor="middle">OBU_FRAME (6) ならこの 2 つを 1 つの OBU に</text>
+  <text x="20" y="128" fill="#666" font-size="11">点線は省けるもの。パディングはどこに置いてもよい</text>
+  <text x="20" y="166" font-weight="bold" fill="#222">新しい符号化ビデオシーケンスが始まるテンポラルユニット</text>
+  <g fill="#333" font-size="11">
+    <text x="30" y="188">1. 最初のフレームヘッダより前にシーケンスヘッダがある</text>
+    <text x="30" y="208">2. 最初のフレームが KEY_FRAME で show_frame 1、show_existing_frame 0、temporal_id 0</text>
+    <text x="30" y="228">シーケンスの中のシーケンスヘッダは operating_parameters_info を除いてビット単位で同じ。中身を変えるなら新しいシーケンスにする</text>
+    <text x="30" y="248">スケーラビリティを使わないとき (OperatingPointIdc 0)、表示されるフレームはテンポラルユニットごとにちょうど 1 つ</text>
+    <text x="30" y="268">spatial_id が 0 より大きい OBU は spatial_id の小さい順。シーケンスヘッダの無いテンポラルユニットはランダムアクセス点ではない</text>
+  </g>
+</svg>

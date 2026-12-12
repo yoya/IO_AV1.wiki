@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" font-family="sans-serif" font-size="12">
+  <rect width="780" height="360" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">obu_type (4 ビット) の 16 個の値</text>
+  <text x="20" y="46" fill="#666" font-size="11">色は役割、下の帯はレイヤ固有 (拡張ヘッダで temporal_id / spatial_id を付ける) かどうか</text>
+  <g stroke="#333">
+    <rect x="20" y="64" width="58" height="70" fill="#e8e8e8"/>
+    <rect x="78" y="64" width="58" height="70" fill="#cfe3ff"/>
+    <rect x="136" y="64" width="58" height="70" fill="#cfe3ff"/>
+    <rect x="194" y="64" width="58" height="70" fill="#ffe2b8"/>
+    <rect x="252" y="64" width="58" height="70" fill="#ffe2b8"/>
+    <rect x="310" y="64" width="58" height="70" fill="#d6f0d0"/>
+    <rect x="368" y="64" width="58" height="70" fill="#ffe2b8"/>
+    <rect x="426" y="64" width="58" height="70" fill="#ffe2b8"/>
+    <rect x="484" y="64" width="58" height="70" fill="#f0dcf5"/>
+    <rect x="542" y="64" width="160" height="70" fill="#e8e8e8"/>
+    <rect x="702" y="64" width="58" height="70" fill="#fff6cc"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="49" y="82" font-weight="bold">0</text>
+    <text x="49" y="98" font-size="10">予約</text>
+    <text x="107" y="82" font-weight="bold">1</text>
+    <text x="107" y="98" font-size="10">シーケンス</text>
+    <text x="107" y="111" font-size="10">ヘッダ</text>
+    <text x="165" y="82" font-weight="bold">2</text>
+    <text x="165" y="98" font-size="10">テンポラル</text>
+    <text x="165" y="111" font-size="10">デリミタ</text>
+    <text x="223" y="82" font-weight="bold">3</text>
+    <text x="223" y="98" font-size="10">フレーム</text>
+    <text x="223" y="111" font-size="10">ヘッダ</text>
+    <text x="281" y="82" font-weight="bold">4</text>
+    <text x="281" y="98" font-size="10">タイル</text>
+    <text x="281" y="111" font-size="10">グループ</text>
+    <text x="339" y="82" font-weight="bold">5</text>
+    <text x="339" y="98" font-size="10">メタ</text>
+    <text x="339" y="111" font-size="10">データ</text>
+    <text x="397" y="82" font-weight="bold">6</text>
+    <text x="397" y="98" font-size="10">フレーム</text>
+    <text x="455" y="82" font-weight="bold">7</text>
+    <text x="455" y="98" font-size="10">冗長</text>
+    <text x="455" y="111" font-size="10">フレーム</text>
+    <text x="455" y="124" font-size="10">ヘッダ</text>
+    <text x="513" y="82" font-weight="bold">8</text>
+    <text x="513" y="98" font-size="10">タイル</text>
+    <text x="513" y="111" font-size="10">リスト</text>
+    <text x="622" y="82" font-weight="bold">9〜14</text><text x="622" y="98" font-size="10">予約</text><text x="622" y="111" font-size="10">obu_size で読み飛ばす</text>
+    <text x="731" y="82" font-weight="bold">15</text><text x="731" y="98" font-size="10">パディング</text>
+  </g>
+  <g stroke="#333" font-size="10" text-anchor="middle">
+    <rect x="78" y="140" width="116" height="22" fill="#fff"/><text x="136" y="155" stroke="none" fill="#222">N</text>
+    <rect x="194" y="140" width="116" height="22" fill="#eef5ff"/><text x="252" y="155" stroke="none" fill="#222">Y</text>
+    <rect x="310" y="140" width="58" height="22" fill="#fff"/><text x="339" y="155" stroke="none" fill="#222">種類次第</text>
+    <rect x="368" y="140" width="116" height="22" fill="#eef5ff"/><text x="426" y="155" stroke="none" fill="#222">Y</text>
+    <rect x="484" y="140" width="58" height="22" fill="#fff"/><text x="513" y="155" stroke="none" fill="#222">N</text>
+    <rect x="702" y="140" width="58" height="22" fill="#fff"/><text x="731" y="155" stroke="none" fill="#222">どちらも</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <rect x="20" y="186" width="14" height="14" fill="#cfe3ff" stroke="#333"/><text x="40" y="198">シーケンスとテンポラルユニットの枠組み (IO_AV1 が解釈する)</text>
+    <rect x="20" y="210" width="14" height="14" fill="#ffe2b8" stroke="#333"/><text x="40" y="222">フレームの本体。3 + 4 = 6 (フレームヘッダとタイルグループを 1 つにしたものが OBU_FRAME)</text>
+    <rect x="20" y="234" width="14" height="14" fill="#d6f0d0" stroke="#333"/><text x="40" y="246">補助情報。metadata_type (leb128) で HDR、スケーラビリティ、T.35、タイムコードに分かれる</text>
+    <rect x="20" y="258" width="14" height="14" fill="#f0dcf5" stroke="#333"/><text x="40" y="270">大規模タイル (Annex D) 専用。ISOBMFF のサンプルには入れられない</text>
+    <rect x="20" y="282" width="14" height="14" fill="#fff6cc" stroke="#333"/><text x="40" y="294">パディング。値は任意で、最後の 0 でないバイトまでが有効</text>
+    <rect x="20" y="306" width="14" height="14" fill="#e8e8e8" stroke="#333"/><text x="40" y="318">予約。古いデコーダが無視できるように残してある</text>
+  </g>
+  <text x="20" y="346" fill="#666" font-size="11">ISOBMFF のサンプルでは 2、7、15 を入れない方がよく (SHOULD NOT)、8 は入れてはいけない (SHALL NOT)</text>
+</svg>
